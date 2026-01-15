@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shop-Noardg — Stickere & Plushies</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* Base */
+body {margin:0;font-family:'Montserrat',sans-serif;background:#fff;color:#000;}
+a{text-decoration:none;color:inherit;}
+/* Header */
+.header{background:#000;padding:12px 0;position:sticky;top:0;z-index:100;}
+.header .container{display:flex;justify-content:space-between;align-items:center;}
+.logo{color:#fff;font-size:28px;font-weight:700;}
+.nav a{color:#fff;margin:0 14px;font-weight:600;}
+.menu-toggle{display:none;font-size:24px;color:#fff;cursor:pointer;}
+.cart-icon{color:#fff;cursor:pointer;font-size:20px;position:relative;}
+#cart-count{background:#e60023;color:#fff;font-size:12px;padding:2px 6px;border-radius:50%;position:absolute;top:-8px;right:-10px;}
+
+/* Hero */
+.hero{background:#000;color:#fff;text-align:center;padding:70px 20px;}
+.hero h2{font-size:38px;margin-bottom:10px;}
+.hero p{margin-bottom:18px;font-size:18px;}
+.btn{background:#e60023;color:#fff;padding:12px 26px;font-weight:700;border-radius:5px;cursor:pointer;border:none;}
+
+/* Container */
+.container{max-width:1180px;margin:0 auto;padding:0 20px;}
+
+/* Products */
+.product-grid{display:grid;gap:25px;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));margin:40px 0;}
+.product{background:#fff;padding:16px;border-radius:8px;text-align:center;box-shadow:0 0 9px rgba(0,0,0,0.08);}
+.product img{width:100%;border-radius:8px;}
+.price{color:#e60023;font-weight:700;margin-top:8px;}
+.quantity-input{width:60px;padding:6px;margin-top:6px;text-align:center;border-radius:5px;border:1px solid #ccc;}
+
+/* Contact */
+.contact form{display:flex;flex-direction:column;gap:15px;}
+.contact input,.contact textarea{padding:10px;border-radius:5px;border:1px solid #ccc;}
+
+/* Footer */
+.footer{background:#000;padding:14px 0;text-align:center;color:#fff;font-size:14px;margin-top:30px;}
+
+/* Cart Sidebar */
+.cart-sidebar{position:fixed;right:-350px;top:0;width:350px;height:100%;background:#fff;box-shadow:-2px 0 12px rgba(0,0,0,0.15);padding:20px;overflow-y:auto;transition:right 0.3s;z-index:200;}
+.cart-sidebar.active{right:0;}
+.cart-sidebar h2{margin-top:0;color:#000;}
+.cart-item{display:flex;justify-content:space-between;margin-bottom:15px;}
+.cart-item button{background:none;border:none;color:#e60023;cursor:pointer;font-weight:600;}
+
+/* Responsive */
+@media(max-width:768px){
+.nav{display:none;flex-direction:column;gap:12px;background:#000;position:absolute;top:60px;right:0;padding:16px;width:200px;}
+.nav.active{display:flex;}
+.menu-toggle{display:block;}
+}
+</style>
+</head>
+<body>
+
+<header class="header">
+<div class="container">
+<h1 class="logo">Shop-Noardg</h1>
+<nav class="nav">
+<a href="#home">Acasă</a>
+<a href="#products">Produse</a>
+<a href="#contact">Contact</a>
+</nav>
+<div class="menu-toggle" onclick="toggleMenu()">☰</div>
+<div class="cart-icon" onclick="toggleCart()">🛒 <span id="cart-count">0</span></div>
+</div>
+</header>
+
+<section id="home" class="hero">
+<div class="container">
+<h2>Colecție Stickere & Plushies</h2>
+<p>Stickere și plushies adorabile — un cadou perfect pentru toată lumea!</p>
+<button class="btn" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">Cumpără Acum</button>
+</div>
+</section>
+
+<section id="products" class="container">
+<h2 style="text-align:center; color:#000;">Produsele Noastre</h2>
+<div class="product-grid">
+<!-- Sticker -->
+<div class="product">
+<img src="https://via.placeholder.com/220x220.png?text=Sticker+1" alt="Sticker 1">
+<h3>Pachet Stickere 1</h3>
+<p class="price">5.99 €</p>
+<input type="number" min="1" value="1" class="quantity-input" id="qty-Sticker1">
+<button class="btn" onclick="addToCart('Pachet Stickere 1',5.99,'qty-Sticker1')">Adaugă în Coș</button>
+</div>
+
+<!-- Plushy -->
+<div class="product">
+<img src="https://via.placeholder.com/220x220.png?text=Plushy+1" alt="Plushy 1">
+<h3>Plushy Drăguț 1</h3>
+<p class="price">14.99 €</p>
+<input type="number" min="1" value="1" class="quantity-input" id="qty-Plushy1">
+<button class="btn" onclick="addToCart('Plushy Drăguț 1',14.99,'qty-Plushy1')">Adaugă în Coș</button>
+</div>
+
+<div class="product">
+<img src="https://via.placeholder.com/220x220.png?text=Sticker+2" alt="Sticker 2">
+<h3>Pachet Stickere 2</h3>
+<p class="price">6.99 €</p>
+<input type="number" min="1" value="1" class="quantity-input" id="qty-Sticker2">
+<button class="btn" onclick="addToCart('Pachet Stickere 2',6.99,'qty-Sticker2')">Adaugă în Coș</button>
+</div>
+
+<div class="product">
+<img src="https://via.placeholder.com/220x220.png?text=Plushy+2" alt="Plushy 2">
+<h3>Plushy Drăguț 2</h3>
+<p class="price">19.99 €</p>
+<input type="number" min="1" value="1" class="quantity-input" id="qty-Plushy2">
+<button class="btn" onclick="addToCart('Plushy Drăguț 2',19.99,'qty-Plushy2')">Adaugă în Coș</button>
+</div>
+</div>
+</section>
+
+<section id="contact" class="contact container">
+<h2>Contactează-ne</h2>
+<form onsubmit="alert('Mesaj trimis!'); return false;">
+<input type="text" placeholder="Numele tău" required>
+<input type="email" placeholder="Email-ul tău" required>
+<textarea placeholder="Mesajul tău" required></textarea>
+<button class="btn" type="submit">Trimite</button>
+</form>
+</section>
+
+<footer class="footer">
+<div class="container">
+<p>&copy; 2026 Shop-Noardg</p>
+</div>
+</footer>
+
+<div id="cart-sidebar" class="cart-sidebar">
+<h2>Coșul tău</h2>
+<div id="cart-items"></div>
+<p>Total: <span id="cart-total">0</span> €</p>
+<button class="btn" onclick="checkout()">Finalizează</button>
+</div>
+
+<script>
+function toggleMenu() { document.querySelector('.nav').classList.toggle('active'); }
+
+let cart = JSON.parse(localStorage.getItem('cart')) || [];
+
+function updateCartCount() { 
+    document.getElementById('cart-count').innerText = cart.reduce((a,b)=>a+b.quantity,0); 
+}
+
+function toggleCart() { document.getElementById('cart-sidebar').classList.toggle('active'); }
+
+function renderCart(){
+    const cartItems = document.getElementById('cart-items');
+    const cartTotal = document.getElementById('cart-total');
+    cartItems.innerHTML='';
+    let total=0;
+    cart.forEach((item,index)=>{
+        total += item.price*item.quantity;
+        const div=document.createElement('div');
+        div.className='cart-item';
+        div.innerHTML=`<span>${item.name} x${item.quantity} - ${(item.price*item.quantity).toFixed(2)} €</span>
+                       <button onclick="removeFromCart(${index})">Șterge</button>`;
+        cartItems.appendChild(div);
+    });
+    cartTotal.innerText=total.toFixed(2);
+    updateCartCount();
+    localStorage.setItem('cart',JSON.stringify(cart));
+}
+
+function addToCart(name,price,qtyId){
+    const qty=parseInt(document.getElementById(qtyId).value)||1;
+    const existing=cart.find(i=>i.name===name);
+    if(existing){ existing.quantity+=qty; } else { cart.push({name,price,quantity:qty}); }
+    renderCart();
+}
+
+function removeFromCart(index){ cart.splice(index,1); renderCart(); }
+
+function checkout(){
+    if(cart.length===0){alert("Coșul este gol!"); return;}
+    alert(`Mulțumim pentru achiziție! Total: ${(cart.reduce((a,b)=>a+b.price*b.quantity,0)).toFixed(2)} €`);
+    cart=[]; renderCart();
+}
+
+renderCart();
+updateCartCount();
+</script>
+
+</body>
+</html>
